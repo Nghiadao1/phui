@@ -22,7 +22,25 @@ Phím bấm luôn hiện ở mép dưới màn chơi; tắt được trong **Cà
 | C (màn chọn người) | Đổi đồ, đổi skin |
 | H / P | Ẩn giao diện / chụp ảnh |
 
-**Điện thoại:** xoay ngang máy. Kéo ngón trái để chạy, kéo xa hẳn ra để chạy nhanh; các nút sút, chuyền, kỹ thuật, tường, chiêu ở bên phải. Trên iPhone, mở bằng Safari rồi chọn **Chia sẻ → Thêm vào MH chính** để chơi toàn màn hình.
+**Điện thoại:** xoay ngang máy. Kéo ngón trái để chạy, kéo xa hẳn ra để chạy nhanh. Bốn nút bên phải tự đổi theo tình huống, mũi tên quanh nút là hướng vuốt được:
+
+| Có bóng | Chạm | Vuốt |
+|---|---|---|
+| CHUYỀN | chuyền sệt | ↑ bổng · ↓ bật tường · ← → căng ngang |
+| CHỌC KHE | chọc khe sệt, chạm hai lần: nảy nhẹ | ↑ chọc khe bổng |
+| SÚT | giữ càng lâu càng mạnh, bóng bổng: vô-lê, đánh đầu | ↓ cứa lòng · ↑ lốp · ← sút giả · → uy lực |
+| NHANH / KỸ THUẬT | giữ: chạy nhanh, chạm: ngón tủ của cầu thủ | bốn kỹ thuật chọn trong Cài đặt |
+| CHIÊU | hiện ra khi đầy Lửa | |
+
+| Mất bóng | Chạm | Vuốt |
+|---|---|---|
+| ÁP SÁT / TẮC | giữ: tự áp sát, chạm: tắc đứng | ← tắc mạnh |
+| XOẠC | xoạc, hụt thì mất nhịp | |
+| GỌI HỖ TRỢ | thêm một đồng đội vây bóng | ↓ thủ môn lao ra |
+| ĐỔI NGƯỜI | sang cầu thủ gần bóng nhất | |
+| PHÁ BÓNG | thay nút Sút hoặc Xoạc khi bóng gần gôn nhà | |
+
+Trên iPhone, mở bằng Safari rồi chọn **Chia sẻ → Thêm vào MH chính** để chơi toàn màn hình.
 
 Tay cầm và hai người chung máy: xem phím trong **Cài đặt** hoặc lúc tạm dừng.
 
@@ -40,7 +58,7 @@ Anh Ba Loa Phường bình luận bằng chữ và giọng nói tiếng Việt. 
 Thêm câu: sửa `src/talk.js`, rồi thu tiếng theo hướng dẫn đầu file `tools/giong/thu.py` (cần macOS). Câu chưa thu vẫn hiện chữ. Tiếng hô "VÀOOO!" đầu câu thu riêng và ghép vào lúc phát, nên chỉ cần thu phần sau.
 
 ## Quà sinh nhật
-Lần đầu mở game sẽ có một đoạn phim chúc mừng sinh nhật. Xem lại bằng nút **Quà sinh nhật** ở menu. Muốn đổi tên, lời chúc, chữ ký: sửa mục `GIFT` ở đầu `src/birthday.js` rồi đóng gói lại.
+Bản chung vào thẳng màn hình chính. Đoạn phim sinh nhật chỉ chạy ở bản tặng riêng, tức bản được đóng gói kèm tên người nhận. Ở bản đó, lần đầu mở game sẽ có một đoạn phim chúc mừng. Xem lại bằng nút **Quà sinh nhật** ở menu. Muốn đổi tên, lời chúc, chữ ký: sửa mục `GIFT` ở đầu `src/birthday.js` rồi đóng gói lại.
 
 Làm bản tặng riêng mà không đưa tên lên git: tạo `qua-tang/loi.json` dạng `{"ten":"…","loi":"…","tu":"…"}` (mục nào bỏ trống thì dùng chữ mặc định), rồi chạy `node build.mjs --qua=qua-tang/loi.json --out=qua-tang/PHUI.html`.
 
@@ -53,7 +71,7 @@ node build.mjs
 ```
 
 - `index.html`: trang mở đầu của link web, chuyển sang `PHUI.html`
-- `src/`: mã nguồn (skin: `skins.js`, online: `net.js` và `online.js`, cảm ứng: `touch.js`, sinh nhật: `birthday.js`)
+- `src/`: mã nguồn (skin: `skins.js`, online: `net.js` và `online.js`, cảm ứng: `touch.js` và `cmd.js`, sinh nhật: `birthday.js`)
 - `QUYET-DINH.md`: các quyết định khi làm
 - `licences.txt`: giấy phép của thư viện và phông chữ
 
