@@ -1,0 +1,19 @@
+PHỦI - bản Windows 10/11
+
+CÁCH MỞ
+1. Bấm chuột phải vào file zip, chọn Extract All (Giải nén tất cả).
+2. Bấm đúp PHUI.exe.
+
+Nếu hiện bảng xanh "Windows protected your PC": bấm "More info" rồi "Run anyway".
+Bảng này hiện vì game tự làm, không mua chữ ký số.
+Nếu máy vẫn chặn, bấm đúp PHUI.html để chơi bằng trình duyệt, game y hệt.
+
+PHÍM CHÍNH
+WASD: chạy        Shift trái: chạy nhanh
+J: chuyền         K: giữ để sút, tắc bóng
+L + hướng: kỹ thuật
+I: bật tường      Dấu cách: tuyệt chiêu
+C: đổi đồ ở màn chọn người
+
+Chơi một mình không cần mạng. Đá online với bạn bè thì cần mạng.
+Bình luận viên nói tiếng Việt (giọng do AI tạo), không cần mạng; tắt giọng trong Cài đặt.

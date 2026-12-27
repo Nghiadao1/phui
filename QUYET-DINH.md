@@ -2,8 +2,8 @@
 
 | Chuyện | Chọn | Vì sao |
 |---|---|---|
-| Công nghệ | three.js + một file `PHUI.html` | Bấm đúp là chơi, không cần máy chủ, không gọi mạng |
-| Blender | Không cài | Ổ chỉ trống 17 GB, phải chừa 10 GB; dựng hình bằng mã là đủ và cho file dưới 1 MB |
+| Công nghệ | three.js + một file `PHUI.html` | Bấm đúp là chơi, không cần máy chủ; chỉ gọi mạng khi vào phòng online |
+| Blender | Không cài | Ổ chỉ trống 17 GB, phải chừa 10 GB; dựng hình bằng mã là đủ và file nhẹ |
 | Phong cách | Tô màu 3 nấc, viền mực vẽ ở bước hậu kỳ | Viền đều ở mọi khoảng cách, rẻ hơn vẽ hai lần |
 | Phông | Bungee, Lobster, Baloo 2 | Gần chữ biển hiệu vẽ tay, đủ dấu tiếng Việt, giấy phép OFL |
 | Âm thanh | Tổng hợp ngay trong trình duyệt | Không vướng bản quyền, không tăng dung lượng |
@@ -16,6 +16,17 @@
 | Thủng lưới | Chữ khác, màu khác lúc ghi bàn; đội thua cúi đầu đi ra | Nhìn là biết ai vừa ghi |
 | Tuyệt chiêu | Đẩy người khác ra xa, giấu bảng điểm và bảng phím | Cảnh quay chỉ có ngôi sao và quả bóng |
 | Máy xem đá | Chủ yếu góc cao bên biên, bỏ góc sát đất | Góc thấp hay bị người che bóng |
+| Thủ môn bay | Lấy đà, đạp đất, với tay đúng đường bóng thật, đáp nghiêng rồi chống dậy; tay luôn đưa tới bóng (`reach` trong `src/anim.js`) | Trước đó cả người xoay như tấm ván, bóng chạm mặt chứ không chạm tay |
+| Số người | 5 đấu 5 kể cả thủ môn; người thứ tư ở lại phía sau | Đúng kiểu sân phủi, và luôn có người nhận chuyền về |
+| Thời gian | Hai hiệp tính giờ thay cho chạm 5 bàn, hoà thì đá bàn thắng vàng; không đổi sân giữa hiệp | Trận dài ngắn tuỳ chọn. Không đổi sân để người chơi khỏi lộn hướng tấn công |
+| Chuyền | Đón đầu theo thời gian bóng lăn thật, thử 6 điểm quanh người nhận và lấy điểm khó bị cắt nhất; người nhận tự nhích tới đón bóng (`route`, `meet` trong `src/match.js`) | Trước đó chỉ khoảng 55% đường chuyền tới đúng người, giờ khoảng 80% |
+| Vòng trắng | Hiện dưới chân đồng đội sắp được chuyền | Biết trước bóng đi đâu thì mới thấy chuyền chính xác |
+| Lửa | Đầy chậm hơn trước | Trận dài hơn, tuyệt chiêu ra liên tục thì hết đặc biệt |
+| Cảm ứng | Cần gạt hiện ở chỗ ngón tay đặt xuống, kéo xa là chạy nhanh | Bớt được một nút, và không phải nhìn xuống tìm cần |
+| Gói tin online | Góc xương nén còn 32 bit | Thêm hai người mà vẫn gọn trong một gói mạng |
+| Rê bóng | Bóng lăn tự do giữa hai lần chạm, mỗi nhịp chân đẩy một lần, chạy nhanh thì đẩy xa hơn | Bóng gắn một điểm trước chân nhìn như dính. Đổi lại đẩy xa quá thì bị hớt mất |
+| Đỡ bước một | Kỹ thuật thấp dễ đỡ hỏng hơn, bóng càng mạnh càng khó; Tập sân thì không bao giờ hỏng | Để chỉ số kỹ thuật có nghĩa, nhưng chỉ hỏng khoảng 2 lần mỗi phút cho cả trận |
+| Dáng chạy | Mỗi nhân vật một dáng: ông Năm khom, Mập lắc hông, Bảy đi êm | Trước đó ai cũng chạy giống nhau |
 | Phát lại | Bỏ góc sau lưới, thêm góc chéo cao | Lưới và thủ môn che mất cú sút |
 | Bóng | Có vòng sáng mờ dưới bóng | Đường ướt ban đêm phản chiếu nhiều, khó thấy bóng |
 | Vừa giao bóng | Máy đá chậm khoảng 3 giây đầu | Người chơi kịp nhận bóng và nhìn người |
@@ -26,6 +37,19 @@
 | Tập sân | Vào thẳng sân trường, đồng đội đứng ngoài, bóng tự về chân | Để tập một mình không bị giành bóng |
 | Màn kết quả | Đội thắng đứng bên trái, bảng điểm bên phải | Chữ không che mặt nhân vật |
 | Tuyệt chiêu của Tí Sún | Có cái ná khổng lồ thật trên sân | Tên chiêu là "Ná thun vút" thì phải thấy ná |
+| Skin | Nhại dáng và màu, đặt tên vui, không dùng logo hay tên thật | Nhìn là nhận ra mà không chép nguyên nhân vật của người khác |
+| Skin và chỉ số | Skin chỉ đổi ngoại hình, tên, câu nói và tuyệt chiêu; chỉ số giữ nguyên | Chọn đồ theo sở thích, không ai thiệt |
+| Skin trong trận | Giữ nguyên đồ, thêm băng tay màu đội; tắt được trong Cài đặt | Có skin mà vào trận mất áo thì phí |
+| Online | Máy chủ phòng chạy trận, máy khác gửi phím và nhận tư thế | Trận có yếu tố ngẫu nhiên, để mỗi máy tự tính thì lệch nhau |
+| Vẽ ở máy khách | Trễ một chút (khoảng 35 đến 200 ms tuỳ mạng) rồi nội suy | Mất gói vẫn mượt |
+| Điều khiển online | Mặc định mỗi người giữ một cầu thủ | Nhiều người mà tự đổi thì dễ giành nhau |
+| Tạm dừng online | Không dừng trận, chỉ mở bảng | Một người dừng thì cả phòng phải chờ |
+| Giọng bình luận | Thu sẵn bằng ZeroTTS, giọng Tiến Đạt, nhúng vào file game; mỗi câu thu 5 bản, giữ bản sôi nổi nhất | Giọng đọc của trình duyệt nghe máy móc và khác nhau tuỳ máy; đổi lại file nặng thêm vài MB, thêm câu phải thu lại |
+| Tiếng hô bàn thắng | "Vàooo" thu riêng 6 kiểu ngân dài, ghép với câu lúc phát | Hô dài mới có năng lượng, đổi kiểu cho khỏi nhàm mà không phải thu lại từng câu |
+| Nén tiếng | AAC 24 kHz, 32 kbps | Trình duyệt nào cũng phát được; Opus nhẹ hơn nhưng Safari cũ không đọc |
+| Nhịp bình luận | Chừa khoảng nghỉ, chỉ bàn thắng và pha suýt vào được ngắt câu, câu nguội thì bỏ (`src/caster.js`) | Trước đó nói liên tục và cắt ngang nhau, nghe như cãi lộn |
+| Lời bình luận | Câu không chứa tên, trừ câu bàn thắng riêng của từng nhân vật | Để thu tiếng sẵn được mà không phải ghép tên |
+| Quà sinh nhật | Mở đầu bằng "bấm phím bất kỳ" | Trình duyệt chỉ cho phát nhạc sau khi người dùng bấm |
 
 ## Cấu trúc
 - `PHUI.html`: game, chỉ cần file này.
