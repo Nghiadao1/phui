@@ -5,7 +5,7 @@ import {Peer} from 'peerjs';
 import {byId} from './skins.js';
 import {angd,cl,mix} from './anim.js';
 import {NF} from './roster.js';
-export const VER='phui-3.2',MAX=NF*2;
+export const VER='phui-3.3',MAX=NF*2;
 export const COL=['#ffe14a','#7df0ff','#5dff6a','#ff9af0','#ffb05a','#c9b3ff','#ff8f80','#c4f07a'];
 import {CMD} from './cmd.js';
 const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',ACT=['pass','shoot','trick','wall','special'],ST=['intro','ready','play','goal','special','end','half'];

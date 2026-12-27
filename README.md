@@ -22,6 +22,16 @@ Phím bấm luôn hiện ở mép dưới màn chơi; tắt được trong **Cà
 | C (màn chọn người) | Đổi đồ, đổi skin |
 | H / P | Ẩn giao diện / chụp ảnh |
 
+**Chân thuận:** chân thuận luôn 5 điểm, chân nghịch từ 3 đến 5. Sút chân nghịch thì bóng yếu và dễ lệch hơn, nên ngoặt bóng về chân thuận trước khi sút.
+
+| Cầu thủ | Trái | Phải |
+|---|---|---|
+| Tí Sún, Khoa Cận, Ông Năm Dép | 5 | **5** |
+| Loan Mắm, Cường Xích Lô | 4 | **5** |
+| Bảy Đá Bào, Trinh Phượng | **5** | 4 |
+| Hùng Bò, Sơn Điện, Út Lúa | 3 | **5** |
+| Mập Bánh Bao, Linh Cà Kheo | **5** | 3 |
+
 **Điện thoại:** xoay ngang máy. Kéo ngón trái để chạy, kéo xa hẳn ra để chạy nhanh. Bốn nút bên phải tự đổi theo tình huống, mũi tên quanh nút là hướng vuốt được:
 
 | Có bóng | Chạm | Vuốt |

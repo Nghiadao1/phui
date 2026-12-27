@@ -52,7 +52,9 @@
 | Cụm nút điện thoại | Bốn nút đổi theo có bóng hay mất bóng, vuốt trên nút để ra động tác khác. Vuốt ăn ngay khi ngón tay đi đủ xa; bấm sớm thì giữ lại gần nửa giây chờ bóng tới | Theo kiểu FC Mobile mà bạn gửi. Phím và tay cầm giữ nguyên như cũ |
 | Xoạc, tắc mạnh hụt | Mất nhịp một chút, không có thổi phạt | Đá phủi không có trọng tài, nhưng bấm bừa vẫn phải trả giá |
 | Phá bóng | Thay Sút khi có bóng, thay Xoạc khi bóng đang vô chủ, chỉ ở gần gôn nhà | Lúc đối phương đang dắt bóng thì nút Xoạc cần hơn |
-| Kích thước sân | Rộng hơn bản đầu khoảng một nửa diện tích (34×20, 36×22, 32×14,5, 33×19 m), camera lùi và cao hơn chút | Cỡ cũ làm cho 3 đấu 3, đá 5 người thì chật. Hẻm 47 vẫn hẹp nhất để giữ kiểu chơi bật tường |
+| Chân thuận | Chân thuận luôn 5 điểm, chân nghịch 3 đến 5. Mỗi điểm kém: bóng yếu đi 7% và lệch thêm. Bóng nằm lệch hẳn bên nào thì sút chân bên đó, bóng ở giữa thì dùng chân thuận | Người chơi có lý do ngoặt bóng về chân thuận trước khi sút |
+| Chia điểm chân nghịch | Tổng chỉ số thấp hoặc khéo chân thì 5 (Tí, Khoa, Ông Năm), người sút mạnh hay toàn diện thì 3 (Hùng, Sơn, Út, Mập, Linh), còn lại 4 | Bù cho người yếu, ghìm người mạnh |
+| Kích thước sân | Trường 38×22,4 · Công viên 40×24,8 · Hẻm 36×16,2 · Tập thể 37×21,2 m, gần gấp đôi diện tích bản đầu; camera lùi và cao hơn chút | Cỡ cũ làm cho 3 đấu 3, đá 5 người thì chật. Hẻm 47 vẫn hẹp nhất để giữ kiểu chơi bật tường |
 | Phim sinh nhật | Chỉ có ở bản tặng riêng | Bản chung cho mọi người chơi, vào thẳng game |
 | Quà sinh nhật | Mở đầu bằng "bấm phím bất kỳ" | Trình duyệt chỉ cho phát nhạc sau khi người dùng bấm |
 
