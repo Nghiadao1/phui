@@ -49,6 +49,8 @@
 | Nén tiếng | AAC 24 kHz, 32 kbps | Trình duyệt nào cũng phát được; Opus nhẹ hơn nhưng Safari cũ không đọc |
 | Nhịp bình luận | Chừa khoảng nghỉ, chỉ bàn thắng và pha suýt vào được ngắt câu, câu nguội thì bỏ (`src/caster.js`) | Trước đó nói liên tục và cắt ngang nhau, nghe như cãi lộn |
 | Lời bình luận | Câu không chứa tên, trừ câu bàn thắng riêng của từng nhân vật | Để thu tiếng sẵn được mà không phải ghép tên |
+| Kích thước sân | Rộng hơn bản đầu khoảng một nửa diện tích (34×20, 36×22, 32×14,5, 33×19 m), camera lùi và cao hơn chút | Cỡ cũ làm cho 3 đấu 3, đá 5 người thì chật. Hẻm 47 vẫn hẹp nhất để giữ kiểu chơi bật tường |
+| Phim sinh nhật | Chỉ có ở bản tặng riêng | Bản chung cho mọi người chơi, vào thẳng game |
 | Quà sinh nhật | Mở đầu bằng "bấm phím bất kỳ" | Trình duyệt chỉ cho phát nhạc sau khi người dùng bấm |
 
 ## Cấu trúc

@@ -40,7 +40,7 @@ Anh Ba Loa Phường bình luận bằng chữ và giọng nói tiếng Việt. 
 Thêm câu: sửa `src/talk.js`, rồi thu tiếng theo hướng dẫn đầu file `tools/giong/thu.py` (cần macOS). Câu chưa thu vẫn hiện chữ. Tiếng hô "VÀOOO!" đầu câu thu riêng và ghép vào lúc phát, nên chỉ cần thu phần sau.
 
 ## Quà sinh nhật
-Lần đầu mở game sẽ có một đoạn phim chúc mừng sinh nhật. Xem lại bằng nút **Quà sinh nhật** ở menu. Muốn đổi tên, lời chúc, chữ ký: sửa mục `GIFT` ở đầu `src/birthday.js` rồi đóng gói lại.
+Bản chung vào thẳng màn hình chính. Đoạn phim sinh nhật chỉ chạy ở bản tặng riêng, tức bản được đóng gói kèm tên người nhận. Ở bản đó, lần đầu mở game sẽ có một đoạn phim chúc mừng. Xem lại bằng nút **Quà sinh nhật** ở menu. Muốn đổi tên, lời chúc, chữ ký: sửa mục `GIFT` ở đầu `src/birthday.js` rồi đóng gói lại.
 
 Làm bản tặng riêng mà không đưa tên lên git: tạo `qua-tang/loi.json` dạng `{"ten":"…","loi":"…","tu":"…"}` (mục nào bỏ trống thì dùng chữ mặc định), rồi chạy `node build.mjs --qua=qua-tang/loi.json --out=qua-tang/PHUI.html`.
 
