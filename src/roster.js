@@ -1,3 +1,5 @@
+/** số cầu thủ mỗi đội, chưa tính thủ môn */
+export const NF=4;
 // 12 nhân vật gốc. st: tốc độ, kỹ thuật, sút, chuyền, thủ, sức (1-10)
 export const ROSTER=[
 {id:'ti',name:'Tí Sún',tag:'Nhỏ mà có võ',bio:'Lớp 7B, ba lần ghi sổ đầu bài vì đá bóng trong giờ Sử. Chạy nhanh hơn cả cô giám thị.',h:.86,b:.84,head:1.12,skin:'#e2ab7c',st:{spd:9,tec:7,sho:5,pas:6,def:3,str:2},

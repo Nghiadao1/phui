@@ -32,11 +32,18 @@ export const CLIPS={
  juggle(t,a,P,F){const T=a.T,k=Math.floor(t/T),u=(t/T)%1,r=k%2===0;const f=[(r?-1:1)*.07,kf(u,0,.36,.22,.2,.4,.09,.72,.1,.9,.26,1,.36),kf(u,0,.4,.3,.2,.7,.05,1,.4),kf(u,0,-.35,.4,0,1,-.35)];const o=[(r?1:-1)*.1,.085,-.02,0];if(u<.42||u>.7){}const nx=u>.55;const g=[(r?1:-1)*.07,f[1],f[2],f[3]];
   if(!nx){F[r?'R':'L']=f;F[r?'L':'R']=o}else{F[r?'L':'R']=g;F[r?'R':'L']=[-o[0],o[1],o[2],0]}P.hy=-.035+.02*cos(u*PI*2);P.lean=.06;P.head=.22-.3*sin(u*PI);P.aL=[-.25+.15*sin(t*4),.55];P.aR=[-.25-.15*sin(t*4),.55];P.eL=P.eR=-.75;P.roll=(r?1:-1)*.05*cos(u*PI*2)},
  charge(t,a,P,F){F.L=[.19,.09,.2,0];F.R=[-.21,.09,-.3,.2];P.hy=-.2+.008*sin(t*50);P.lean=.42;P.head=-.42;P.tw=.35;P.aL=[-.5,.5];P.aR=[.95,.6];P.eL=-1.7;P.eR=-1.3;P.ex=3},
- throwin(t,a,P,F){F.L='hold';P.tw=kf(t,0,0,.18,.7,.36,-.6,.55,0);P.aR=[kf(t,0,0,.18,1,.32,-1.9,.55,0),.7];P.eR=kf(t,0,-.4,.18,-1,.32,-.1,.55,-.4);P.lean=.12},
- dive(t,a,P,F){const s=a.side,h=a.hy;P.abs=kf(t,0,.72,.1,.62,.34,Math.max(.5,h*.8),.62,.24,1.0,.24,1.35,.85);P.rol=-s*kf(t,0,0,.34,1.15+(h<.6?.25:0),.62,1.5,1,1.4,1.35,0);F.sp=t>1.05?0:'hip';if(t<1.05){F.L=[.12,-.72,s>0?.1:.25,.7];F.R=[-.12,-.72,s>0?.25:.1,.7]}P.aL=[-2.85,.15];P.aR=[-2.85,.15];P.eL=P.eR=-.12;P.ex=3;P.fast=1},
- catch_(t,a,P,F){P.aL=[-1.25,-.12];P.aR=[-1.25,-.12];P.eL=P.eR=-.9;P.hy=-.08;P.lean=.15},
+ throwin(t,a,P,F){const c=a.tc;F.L=kv(t,0,[.12,.09,.05,0],c*.7,[.12,.13,.34,-.2],c,[.12,.09,.36,0],.62,[.12,.09,.2,0]);F.R=kv(t,0,[-.13,.09,-.05,0],c,[-.14,.1,-.26,.5],.62,[-.13,.09,-.1,.1]);P.hy=kf(t,0,-.04,c*.6,-.1,c,-.06,.62,-.02);P.tw=kf(t,0,0,c*.6,.75,c+.06,-.65,.62,0);P.lean=kf(t,0,.08,c*.6,-.14,c+.05,.32,.62,.08);P.aR=[kf(t,0,-.9,c*.6,-3.05,c,-2.2,c+.16,-.5,.62,-.1),kf(t,0,.1,c*.6,.5,.62,.2)];P.eR=kf(t,0,-1.3,c*.6,-1.35,c,-.18,.62,-.5);P.aL=[kf(t,0,-.9,c*.6,-1.35,c+.08,.5,.62,.1),.4];P.eL=-.7;P.ex=2},
+ // bay người: T = lúc chạm bóng, tl = lúc đáp đất, th = độ nghiêng, hip = tầm hông khi chạm bóng
+ dive(t,a,P,F){const s=a.side,T=a.T??.3,tl=a.tl??T+.3,th=a.th??1.2,hp=a.hip??.6,t0=Math.min(.13,T*.42),e=a.dur,N=s>0?'L':'R',O=s>0?'R':'L';
+  P.abs=kf(t,0,.8,t0,mix(.62,.5,cl(1-hp)),T,hp,tl,.2,tl+.3,.19,e-.3,.4,e,.86);P.rol=-s*kf(t,0,0,t0,.3,T,th,tl,1.5,tl+.32,1.46,e-.3,.55,e,0);P.pit=kf(t,t0,0,T,-.06,tl,.12,tl+.3,.2,e-.3,.5,e,0);P.tw=s*kf(t,0,0,t0,.3,T,-.2,tl,-.45,tl+.3,-.3,e,0);P.roll=-s*kf(t,0,0,t0,-.12,T,.1,tl,.12,e,0);P.lean=kf(t,0,.3,t0,.42,T,.02,tl,.16,e-.3,.4,e,.12);
+  if(t<t0){F[N]=[s*.3,.09,.08,0];F[O]=[-s*.17,.09,-.02,.2]}
+  else if(t<e-.42){F.sp='hip';const u=t-t0;F[N]=kv(t,t0,[s*.1,-.62,-.04,.5],mix(t0,T,.55),[s*.03,-.87,-.12,1.1],T,[s*.04,-.84,-.2,1.2],tl,[s*.06,-.72,.02,.9],tl+.16,[s*.1,-.68,.16,.6],e-.42,[s*.12,-.42,.22,.3]);F[O]=kv(t,t0,[-s*.12,-.66,.02,.4],mix(t0,T,.55),[-s*.12,-.42,.32,.7],T,[-s*.2,-.56,.26,.8],tl,[-s*.26,-.72,.1,.9],tl+.16,[-s*.34,-.74,.02,.8],e-.42,[-s*.16,-.5,.26,.4])}
+  else{F[N]=[s*.16,.1,-.2,.7];F[O]=[-s*.18,.09,.2,0]}
+  const g=S(tl+.25,e-.35,t),q=S(e-.3,e,t),w=S(t0*.6,T*.85,t);const near=[mix(mix(.6,-2.9,w),mix(-1.2,-.2,q),g),mix(mix(.5,.2,w),.5,g)],far=[mix(mix(.4,-2.55,w),-.5,g),mix(mix(.6,.25,w),.45,g)];P['a'+N]=near;P['a'+O]=far;P['e'+N]=mix(mix(-1,-.15,w),-.25,g);P['e'+O]=mix(mix(-1,-.3,w),-.9,g);P.head=kf(t,0,0,T,-.2,tl,-.05,e,0);P.ex=3;P.fast=1},
+ // bắt bóng đứng: y = tầm bóng, h = lúc đã ôm được bóng
+ catch_(t,a,P,F){const y=a.y??1,T=a.T||0,up=a.h===undefined?0:S(.14,.62,t-a.h),lo=(1-S(.3,.95,y))*S(0,Math.max(.12,T*.85),t)*(1-up),hi=S(1.3,1.7,y)*S(0,Math.max(.08,T*.9),t)*(1-S(T+.1,T+.42,t)),im=a.h===undefined?0:kf(t-a.h,0,0,.07,1,.3,0);
+  P.hy=-.08-.4*lo+.05*hi-.04*im;P.lean=.18+.66*lo-.16*hi-.2*im*(1-lo);P.head=-.1*hi+.12*lo;if(lo>.12||!a.soft){F.L=[.15,.09+.05*hi,.14+.14*lo,-.2*hi];F.R=[-.17,.09+.05*hi,-.06-.26*lo,.12+.85*lo+.4*hi]}P.aL=[mix(-1.05,-2.75,hi)+.35*lo,.05];P.aR=[mix(-1.05,-2.75,hi)+.35*lo,.05];P.eL=P.eR=mix(-1.0,-.3,Math.max(hi,lo));P.ex=T&&t<T+.1?3:0;P.fast=T&&T<.25?1:0},
  lift(t,a,P,F){F.L=[.15,.09,.04,0];F.R=[-.15,.09,0,0];const u=S(0,.5,t);P.aL=[-2.95*u,.02];P.aR=[-2.95*u,.02];P.eL=P.eR=-.18;P.head=-.32*u;P.hy=.025*Math.abs(sin(t*5));P.roll=.06*sin(t*2.5);P.ex=2;P.fz=1},
- jumpup(t,a,P,F){P.aL=[-.25,2.3];P.aR=[-.25,2.3];P.eL=P.eR=-.1;P.ex=3},
  // --- ăn mừng / dáng đứng riêng
  plane(t,a,P){P.aL=[-.1,1.5+.15*sin(t*6)];P.aR=[-.1,1.5-.15*sin(t*6)];P.eL=P.eR=-.05;P.roll=.22*sin(t*3);P.lean=.25;P.head=-.3;P.ex=2},
  flex(t,a,P,F){const u=S(0,.3,t);F.L=[.2,.09,.02,0];F.R=[-.2,.09,.02,0];P.aL=[-.25,1.45*u];P.aR=[-.25,1.45*u];P.eL=P.eR=-2.15*u;P.fz=1;P.hy=-.06+.02*sin(t*9);P.lean=-.08;P.ex=t%1.6<.8?2:3},
@@ -50,36 +57,52 @@ export const CLIPS={
  belly(t,a,P,F){F.L=[.17,.09,.04,0];F.R=[-.17,.09,0,0];const p=Math.abs(sin(t*7));P.aL=[-.5,.62];P.aR=[-.5,.62];P.eL=-1.0-.25*p;P.eR=-1.25+.25*p;P.lean=-.16;P.hy=-.03+.02*p;P.ex=2},
  point(t,a,P,F){F.L=[.16,.09,.05,0];F.R=[-.12,.09,-.05,0];P.aR=[-.3,2.3];P.eR=-.1;P.aL=[.35,.75];P.eL=-1.75;P.head=-.45;P.roll=-.06;P.ex=1},
  dep(t,a,P,F){F.L=[.12,.09,.05,0];F.R=[-.14,.09,0,0];P.aR=[-.75+.35*sin(t*10),2.05];P.eR=-.75+.35*sin(t*10);P.aL=[.45,.35];P.eL=-1.3;P.lean=.2;P.ex=t%1<.5?2:3},
+ // --- dáng của skin và màn sinh nhật
+ siu(t,a,P,F){const u=t%3.2;P.yaw=S(.14,.52,u)*PI*2;P.hy=kf(u,0,0,.12,-.22,.3,.3,.5,.02,.62,-.17,.9,-.07);if(u>.14&&u<.5){F.sp='hip';F.L=[.12,-.62,-.1,.7];F.R=[-.12,-.62,-.1,.7];P.aL=[-.4,1.3];P.aR=[-.4,1.3]}else{F.L=[.27,.09,.04,0];F.R=[-.27,.09,.04,0];const d=S(.5,.62,u);P.aL=[mix(-1.6,.55,d),mix(.4,.42,d)];P.aR=[mix(-1.6,.55,d),mix(.4,.42,d)]}P.eL=P.eR=-.06;P.lean=u>.5?-.1:.1;P.head=-.12;P.ex=2},
+ zen(t,a,P,F){P.hy=-.34;F.L=[.2,.12,.24,0];F.R=[-.2,.12,.24,0];P.aL=[-.35,.62];P.aR=[-.35,.62];P.eL=P.eR=-1.35+.03*sin(t*2);P.head=.05;P.ex=1},
+ kame(t,a,P,F){const u=t%2.6,k=S(1.0,1.18,u);F.L=[.2,.09,.22,0];F.R=[-.2,.09,-.24,.1];P.hy=-.14;P.tw=mix(.55,-.1,k);P.lean=.14;P.aL=[mix(-.55,-1.45,k),mix(-.45,-.14,k)];P.aR=[mix(.25,-1.45,k),mix(.12,-.14,k)];P.eL=P.eR=mix(-1.5,-.12,k);P.ex=k>.5?2:3},
+ clap(t,a,P,F){const o=Math.abs(sin(t*(a.w||6.5)));F.L=[.13,.09,.03,0];F.R=[-.13,.09,.03,0];P.aL=[-1.12,-.2+.34*o];P.aR=[-1.12,-.2+.34*o];P.eL=P.eR=-.95;P.hy=-.03+.025*sin(t*6.5);P.roll=.06*sin(t*3.25);P.head=-.05;P.ex=2},
+ cheer(t,a,P,F){F.L=[.15,.09,.03,0];F.R=[-.15,.09,.03,0];P.aL=[-.25,2.45+.25*sin(t*11)];P.aR=[-.25,2.45-.25*sin(t*11)];P.eL=P.eR=-.2;P.head=-.15;P.hy=.02*sin(t*11);P.ex=2},
+ shh(t,a,P,F){F.L=[.13,.09,.05,0];F.R=[-.13,.09,-.02,0];P.aR=[-1.28,-.3];P.eR=-2.02;P.aL=[-.5,.3];P.eL=-1.1;P.hy=-.12;P.lean=.2;P.head=-.08;P.roll=.04*sin(t*2);P.ex=0},
  sad(t,a,P,F){F.L=[.13,.09,.02,0];F.R=[-.13,.09,.0,0];P.lean=.28;P.head=.45;P.aL=[-.35,.05];P.aR=[-.35,.05];P.eL=P.eR=-.15;P.hy=-.05;P.ex=3},
  headhold(t,a,P,F){F.L=[.14,.09,.02,0];F.R=[-.14,.09,.0,0];P.aL=[-2.1,.75];P.aR=[-2.1,.75];P.eL=P.eR=-2.0;P.lean=-.05;P.head=.1;P.ex=3},
 };
 const _a=new V,_b=new V,_c=new V,_d=new V,_x=new V,_y=new V,_z=new V,_m=new THREE.Matrix4,qH=new Q,qT=new Q,qS=new Q,qF=new Q,q0=new Q,_e=new THREE.Euler;
 const UP=new V(0,1,0);
+// dáng chạy riêng: bob nhún, sway lắc hông, arm đánh tay, out khuỳnh tay, cad nhịp chân, lift nhấc chân, stoop khom, wide dạng chân
+const GAIT={ti:{bob:1.35,arm:1.2,cad:.92,lift:1.1},hung:{sway:1.8,arm:.85,out:.14,wide:1.3,stoop:.05,cad:1.04},loan:{sway:1.6,arm:.9},cuong:{wide:1.3,sway:1.25,lift:.95},bay:{bob:.75,arm:.7,stoop:-.03},trinh:{bob:1.12,lift:1.12,arm:1.05},khoa:{arm:.75,out:.08,lift:.85,stoop:.06},son:{arm:1.12,bob:1.1},ut:{arm:1.1,out:.08,lift:1.05},map:{sway:2.3,bob:1.2,arm:.7,out:.24,wide:1.35,lift:.8},linh:{cad:1.08,lift:1.15,arm:1.05},nam:{stoop:.15,arm:.6,cad:.9,lift:.7,bob:.8},gk1:{wide:1.15,out:.06},gk2:{bob:1.05}};
+const DG={bob:1,sway:1,arm:1,out:0,cad:1,lift:1,stoop:0,wide:1};
 export class Animator{
- constructor(ch){this.c=ch;this.ph=Math.random();this.f=[0,1].map(i=>({w:new V,from:new V,sw:false,t:0,y:0,p:0,yaw:0,cur:new V,k:0,u:0}));this.P=null;this.first=true;this.sp=0;this.blink=2;this.lookY=0;this.lookX=0;this.tIdle=Math.random()*9;this.ax=0;this.az=0;this.lv=new V}
- home(i,pos,yaw,out){const s=(i?-1:1)*this.c.hx*this.c.scale*1.25;return out.set(pos.x+cos(yaw)*s,0,pos.z-sin(yaw)*s)}
+ constructor(ch){this.c=ch;this.g={...DG,...GAIT[String(ch.def?.id||'').split('.')[0]]};this.T=.8;this.duty=.6;this.wd=1;this.fw=1;this.sw=0;this.iw=0;this.ph=Math.random();this.f=[0,1].map(i=>({w:new V,from:new V,sw:false,t:0,y:0,p:0,yaw:0,cur:new V,k:0,u:0}));this.P=null;this.first=true;this.sp=0;this.blink=2;this.lookY=0;this.lookX=0;this.tIdle=Math.random()*9;this.ax=0;this.az=0;this.lv=new V}
+ home(i,pos,yaw,out){const s=(i?-1:1)*this.c.hx*this.c.scale*1.25*this.g.wide*this.wd;return out.set(pos.x+cos(yaw)*s,0,pos.z-sin(yaw)*s)}
  /** o:{pos,yaw,vel,act,look,ready} */
  update(dt,o){const c=this.c,s=c.scale,{pos,yaw,vel}=o,v=Math.hypot(vel.x,vel.z);const act=o.act;this.tIdle+=dt;this.sp=mix(this.sp,v,1-Math.exp(-dt*14));const sp=this.sp,r=cl(sp/6.5);
   if(this.first){this.first=false;for(const i of[0,1]){this.home(i,pos,yaw,this.f[i].w);this.f[i].cur.copy(this.f[i].w).setY(c.ankle*s);this.f[i].yaw=yaw}}
   if(dt>0){_a.set((vel.x-this.lv.x)/dt,0,(vel.z-this.lv.z)/dt);const k=1-Math.exp(-dt*9);const fx=sin(yaw),fz=cos(yaw);this.ax=mix(this.ax,cl((_a.x*fx+_a.z*fz)/22,-1,1),k);this.az=mix(this.az,cl((_a.x*fz-_a.z*fx)/22,-1,1),k);this.lv.copy(vel)}
   // tư thế gốc
-  const T=mix(.86,.5,r)*Math.sqrt(s),duty=mix(.62,.3,S(.1,.7,r));const mov=sp>.35&&!o.air;if(mov)this.ph=(this.ph+dt/T)%1;
-  const w=this.ph*PI*2,run=S(.3,2.5,sp),br=sin(this.tIdle*2.1);
-  const P={hy:-.025-.05*r+(mov?-.03*mix(.6,1.1,r)*cos(2*(w-duty*PI)):.006*br),sx:0,lean:.05+.17*r+this.ax*.2,roll:-this.az*.24,tw:run*.16*cos(w),head:-.04-.12*r,aL:[run*mix(.35,.95,r)*cos(w)+.05,.14+.1*r],aR:[-run*mix(.35,.95,r)*cos(w)+.05,.14+.1*r],eL:-.28-1.1*r,eR:-.28-1.1*r,pit:0,rol:0,yaw:0,ex:sp>5.5?3:0,abs:0};
-  if(o.ready){P.hy-=.13;P.lean+=.22;P.aL=[-.5,.62];P.aR=[-.5,.62];P.eL=P.eR=-.75}
+  const G=this.g,T=this.T=mix(.86,.5,r)*Math.sqrt(s)*G.cad*(1-.16*cl(this.ax)),duty=this.duty=mix(.62,.3,S(.1,.7,r));const mov=sp>.35&&!o.air;if(mov)this.ph=(this.ph+dt/T)%1;
+  // chạy lùi, chạy ngang thì người không đổ về trước
+  {const fx=sin(yaw),fz=cos(yaw),k=1-Math.exp(-dt*10),q=v>.3?1/v:0;this.fw=mix(this.fw,q?(vel.x*fx+vel.z*fz)*q:1,k);this.sw=mix(this.sw,q?(vel.x*fz-vel.z*fx)*q:0,k)}this.wd=mix(this.wd,o.ready?1.75:1,1-Math.exp(-dt*8));
+  const w=this.ph*PI*2,run=S(.3,2.5,sp),br=sin(this.tIdle*2.1),cw=cos(w),sg=this.tIdle*.8,am=run*mix(.35,1,r)*G.arm*mix(.55,1,Math.abs(this.fw)),idl=1-run;
+  const P={hy:-.025-.05*r+(mov?-.032*G.bob*mix(.6,1.25,r)*cos(2*(w-duty*PI)):.006*br),sx:idl*.022*sin(sg)+run*.016*G.sway*(1-.5*r)*sin(w),lean:.04+G.stoop+(.05*r+.16*r*r)*this.fw+this.ax*.3,roll:-this.az*.32-this.sw*.07*run+idl*.02*sin(sg),tw:run*mix(.14,.24,r)*cw,hr:run*mix(.05,.085,r)*G.sway*sin(w),head:-.04-.13*r-G.stoop*.6,aL:[am*cw+.05+.12*r,.13+.07*r+G.out+.1*r*cw],aR:[-am*cw+.05+.12*r,.13+.07*r+G.out-.1*r*cw],eL:-.28-1.0*r+.38*r*cw,eR:-.28-1.0*r-.38*r*cw,pit:0,rol:0,yaw:0,ex:sp>5.5?3:0,abs:0};
+  if(o.ready){const n=o.ready===2?1:0,bb=Math.abs(sin(this.tIdle*5.2));P.hy-=.13+.05*n+(n?.022*bb:0);P.lean+=.24+.05*n;P.aL=[-.52+.06*br-.12*n,.6];P.aR=[-.52-.06*br-.12*n,.6];P.eL=P.eR=-.8-.12*n}
   const F={sp:0};if(act&&CLIPS[act.n]){const m=act.m<0;CLIPS[act.n](act.t,act,P,F);if(m){[P.aL,P.aR]=[P.aR,P.aL];[P.eL,P.eR]=[P.eR,P.eL];P.tw*=-1;P.roll*=-1;P.sx*=-1;P.yaw*=-1;P.rol*=-1;const l=F.L;F.L=F.R;F.R=l;for(const k of['L','R'])if(Array.isArray(F[k]))F[k][0]*=-1}}
   if(!this.P){this.P={};for(const k in P)this.P[k]=Array.isArray(P[k])?[...P[k]]:P[k]}
-  const X=this.P,k=1-Math.exp(-dt*(P.fast?38:20));for(const n of['hy','sx','lean','roll','tw','head','eL','eR','pit','rol'])X[n]=mix(X[n],P[n],k);for(const n of['aL','aR'])for(const i of[0,1])X[n][i]=mix(X[n][i],P[n][i],k);X.yaw=P.yaw;
+  // lò xo: thân và tay tới trễ và lố nhẹ, nên động tác nối nhau mềm hơn
+  const X=this.P,W=P.fast?40:act&&!act.soft?30:21,Z=P.fast?.95:.72,n2=dt>.012?2:1,h=dt/n2;if(!this.Xv){this.Xv={};for(const k in P)this.Xv[k]=Array.isArray(P[k])?[0,0]:0}const XV=this.Xv;
+  const spr=(x,v,t,w)=>{for(let i=0;i<n2;i++){v+=((t-x)*w*w-2*Z*w*v)*h;x+=v*h}sv=v;return x};let sv=0;
+  for(const n of['hy','sx','lean','roll','tw','head','eL','eR','pit','rol','hr']){X[n]=spr(X[n],XV[n],P[n],n==='hy'||n==='hr'||n==='tw'?Math.max(W,28):W);XV[n]=sv}for(const n of['aL','aR'])for(const i of[0,1]){X[n][i]=spr(X[n][i],XV[n][i],P[n][i],W);XV[n][i]=sv}X.yaw=P.yaw;
   const baseH=c.hipY*s*(1+X.hy);const hipT=P.abs?P.abs*s:baseH;this.hh=this.hh===undefined?hipT:mix(this.hh,hipT,P.abs||this.wasAbs?1-Math.exp(-dt*32):1);this.wasAbs=P.abs?1:Math.max(0,(this.wasAbs||0)-dt*4);
   // hông
   const yy=yaw+X.yaw;c.group.position.set(pos.x,0,pos.z);c.group.rotation.y=yy;const hb=c.bones.hips;hb.position.set(X.sx,(this.hh+pos.y)/s,-X.lean*.05);
-  qH.setFromEuler(_e.set(X.pit+X.lean*.35,X.tw*.5,X.rol+X.roll*.5,'YXZ'));hb.quaternion.copy(qH);
+  qH.setFromEuler(_e.set(X.pit+X.lean*.35,X.tw*.5,X.rol+X.roll*.5+X.hr,'YXZ'));hb.quaternion.copy(qH);
   const E=(b,x,y,z,o='XYZ')=>c.bones[b].quaternion.setFromEuler(_e.set(x,y,z,o));
-  E('spine',X.lean*.35,-X.tw*.6,X.roll*.25);E('chest',X.lean*.35,-X.tw*.9,X.roll*.25);
+  E('spine',X.lean*.35,-X.tw*.6,X.roll*.25-X.hr*.75);E('chest',X.lean*.35,-X.tw*.9,X.roll*.25);
   let ly=0,lx=0;if(o.look){_a.copy(o.look).sub(_b.set(pos.x,pos.y+c.sh*s+.2,pos.z));const d=Math.hypot(_a.x,_a.z);ly=cl(angd(yy,Math.atan2(_a.x,_a.z)),-1.15,1.15);if(d<.3)ly=0;lx=cl(-Math.atan2(_a.y,Math.max(.6,d)),-.6,.6)}
   const kl=1-Math.exp(-dt*9);this.lookY=mix(this.lookY,ly,kl);this.lookX=mix(this.lookX,lx,kl);E('neck',this.lookX*.4+X.head*.4-X.lean*.4,this.lookY*.4,-X.roll*.4,'YXZ');E('head',this.lookX*.6+X.head*.6-X.lean*.3,this.lookY*.5+X.tw*.4,-X.roll*.4,'YXZ');
   E('armL',X.aL[0],0,X.aL[1],'ZXY');E('armR',X.aR[0],0,-X.aR[1],'ZXY');
   if(P.fz){E('foreL',0,0,-X.eL);E('foreR',0,0,X.eR)}else{E('foreL',X.eL,P.hipL?-.9:0,X.eL<-1.3?-.25:0,'YXZ');E('foreR',X.eR,0,X.eR<-1.3?.25:0,'YXZ')}
+  if(o.hands&&o.hands.w>.01)this.reach(o.hands);
   // --- bàn chân
   const sy=sin(yy),cy=cos(yy);
   for(const i of[0,1]){const f=this.f[i],fr=(this.ph+i*.5)%1;let tx,ty=c.ankle*s,tz,pt=0;const ov=F[i?'R':'L'],hold=ov==='hold',arr=Array.isArray(ov);
@@ -93,10 +116,12 @@ export class Animator{
     if(f.sw||!f.run){f.sw=false;f.run=true;f.w.set(f.cur.x,0,f.cur.z);f.yaw=yaw}
     const u=fr/duty;pt=S(.5,1,u)*mix(.5,1.05,r);_c.set(f.w.x+sin(f.yaw)*.12*s*(1-cos(pt)),ty+.12*s*sin(pt),f.w.z+cos(f.yaw)*.12*s*(1-cos(pt)))}
    else{if(!f.sw||!f.run){f.sw=true;f.run=true;f.from.copy(f.cur)}
-    const u=(fr-duty)/(1-duty);f.u=u;const ahead=(1-u)*(1-duty)*T+duty*T*.46;const wd=(i?-1:1)*c.hx*s*mix(1,.55,r);
-    _a.set(pos.x+vel.x*ahead+cos(yaw)*wd,ty,pos.z+vel.z*ahead-sin(yaw)*wd);const e=S(0,1,u);_c.lerpVectors(f.from,_a,e);_c.y=mix(f.from.y,ty,S(0,.8,u))+sin(Math.pow(u,.8)*PI)*mix(.07,.34,r)*s;pt=kf(u,0,mix(.5,1,r),.35,mix(.5,1.15,r),.8,-.2,1,-.08*r)}
+    const u=(fr-duty)/(1-duty);f.u=u;const ahead=(1-u)*(1-duty)*T+duty*T*.46;const wd=(i?-1:1)*c.hx*s*mix(1,.55,r)*G.wide*mix(1,this.wd,1-r);
+    _a.set(pos.x+vel.x*ahead+cos(yaw)*wd,ty,pos.z+vel.z*ahead-sin(yaw)*wd);const e=S(.05*r,1,u);_c.lerpVectors(f.from,_a,e);_c.y=mix(f.from.y,ty,S(0,.8,u))+sin(Math.pow(u,mix(.8,.68,r))*PI)*mix(.065,.36,r)*G.lift*mix(.6,1,Math.abs(this.fw))*s;pt=kf(u,0,mix(.5,1.05,r),.3,mix(.5,1.3,r),.78,-.22,1,-.1*r);
+    // chân chạm bóng khi rê
+    const tc=o.touch;if(tc&&tc.i===i){const k=tc.w*.85;_c.x=mix(_c.x,tc.p.x-sin(yaw)*.17*s,k);_c.z=mix(_c.z,tc.p.z-cos(yaw)*.17*s,k);_c.y=mix(_c.y,ty+.03*s,k);pt=mix(pt,.12,k)}}
    // chân có động tác riêng
-   let hip=false;if(arr)f.ol=ov.slice();if(arr||f.k>0&&f.ol){const ov=f.ol;if(F.sp==='hip'||!arr&&f.wh){hip=true;_b.set(ov[0],ov[1],ov[2]).applyQuaternion(qH).add(hb.position)}else _b.set(ov[0],ov[1]+(o.air?pos.y/s:0),ov[2]);_d.set(pos.x+(_b.x*cy+_b.z*sy)*s,_b.y*s,pos.z+(-_b.x*sy+_b.z*cy)*s);f.wh=hip;if(arr){f.k=Math.min(1,f.k+dt*(P.fast?16:14));f.lp=ov[3]}}if(!arr)f.k=Math.max(0,f.k-dt*8);
+   let hip=false;if(arr)f.ol=ov.slice();if(arr||f.k>0&&f.ol){const ov=f.ol;if(F.sp==='hip'||!arr&&f.wh){hip=true;_b.set(ov[0],ov[1],ov[2]).applyQuaternion(qH).add(hb.position)}else _b.set(ov[0],ov[1]+(o.air?pos.y/s:0),ov[2]);_d.set(pos.x+(_b.x*cy+_b.z*sy)*s,_b.y*s,pos.z+(-_b.x*sy+_b.z*cy)*s);if(arr&&f.wh!==undefined&&f.wh!==hip&&f.k>.5){f.off=(f.off||new V).copy(f.cur).sub(_d);f.ok=1}if(f.ok>.01){f.ok*=Math.exp(-dt*13);_d.addScaledVector(f.off,f.ok)}f.wh=hip;if(arr){f.k=Math.min(1,f.k+dt*(P.fast?16:14));f.lp=ov[3]}}if(!arr)f.k=Math.max(0,f.k-dt*8);
    if(f.k>0){f.ovw=(f.ovw||new V).copy(_d);const kk=S(0,1,f.k);_c.lerp(f.ovw,kk);pt=mix(pt,f.lp,kk);if(!arr&&!hold){f.from.copy(_c);f.w.set(_c.x,0,_c.z)}else if(arr){f.w.set(_c.x,0,_c.z);f.yaw=yaw;f.sw=true;f.t=.3;f.from.copy(_c)}}
    if(!hip)_c.y=Math.max(_c.y,ty*.98);f.cur.copy(_c);f.p=mix(f.p,pt,1-Math.exp(-dt*30));
    // IK 2 khúc trong hệ nhóm
@@ -111,6 +136,13 @@ export class Animator{
   this.blink-=dt;if(this.blink<-.1)this.blink=1.5+Math.random()*3.5;c.uEx.value=P.ex||(this.blink<0?1:0);
  }
  foot(i,out){return out.copy(this.f[i].cur)}
+ /** đưa hai bàn tay tới bóng: h={p: tâm bóng, w: mức, sep: khoảng cách tay tới tâm, one: chỉ một tay (1 trái, -1 phải)} */
+ reach(h){const B=this.c.bones,ch=B.chest;ch.updateWorldMatrix(true,false);_a.copy(h.p);ch.worldToLocal(_a);
+  for(const i of[0,1]){const sd=i?-1:1,n=i?'R':'L',ar=B['arm'+n],fo=B['fore'+n],A=fo.position.length(),L2=B['hand'+n].position.length()+.05,w=h.w*(h.one&&h.one!==sd?.35:1);
+   _b.copy(_a);_b.x+=sd*(h.sep??.1);_b.z-=.02;_d.subVectors(_b,ar.position);let L=_d.length();_d.divideScalar(L||1);L=cl(L,.14,(A+L2)*.995);
+   _x.set(sd*.75,-.55,-.55);_x.addScaledVector(_d,-_x.dot(_d));if(_x.lengthSq()<.01)_x.set(sd,0,0).addScaledVector(_d,-_d.x*sd);_x.normalize();const ca=(A*A+L*L-L2*L2)/(2*A*L),sa=Math.sqrt(Math.max(0,1-ca*ca));
+   _c.copy(_d).multiplyScalar(A*ca).addScaledVector(_x,A*sa);/* khuỷu, tính từ vai */_z.copy(_x).negate();basis(qT,_y.copy(_c).negate(),_z);_y.copy(_d).multiplyScalar(L).sub(_c).negate();basis(qS,_y,_z);
+   ar.quaternion.slerp(qT,w);fo.quaternion.slerp(q0.copy(qT).invert().multiply(qS),w)}}
 }
 const bx=new V,by=new V,bz=new V;
 function basis(q,y,z){by.copy(y).normalize();bz.copy(z).addScaledVector(by,-z.dot(by)).normalize();bx.crossVectors(by,bz);_m.makeBasis(bx,by,bz);q.setFromRotationMatrix(_m)}
