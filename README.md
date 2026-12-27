@@ -22,7 +22,25 @@ Phím bấm luôn hiện ở mép dưới màn chơi; tắt được trong **Cà
 | C (màn chọn người) | Đổi đồ, đổi skin |
 | H / P | Ẩn giao diện / chụp ảnh |
 
-**Điện thoại:** xoay ngang máy. Kéo ngón trái để chạy, kéo xa hẳn ra để chạy nhanh; các nút sút, chuyền, kỹ thuật, tường, chiêu ở bên phải. Trên iPhone, mở bằng Safari rồi chọn **Chia sẻ → Thêm vào MH chính** để chơi toàn màn hình.
+**Điện thoại:** xoay ngang máy. Kéo ngón trái để chạy, kéo xa hẳn ra để chạy nhanh. Bốn nút bên phải tự đổi theo tình huống, mũi tên quanh nút là hướng vuốt được:
+
+| Có bóng | Chạm | Vuốt |
+|---|---|---|
+| CHUYỀN | chuyền sệt | ↑ bổng · ↓ bật tường · ← → căng ngang |
+| CHỌC KHE | chọc khe sệt, chạm hai lần: nảy nhẹ | ↑ chọc khe bổng |
+| SÚT | giữ càng lâu càng mạnh, bóng bổng: vô-lê, đánh đầu | ↓ cứa lòng · ↑ lốp · ← sút giả · → uy lực |
+| NHANH / KỸ THUẬT | giữ: chạy nhanh, chạm: ngón tủ của cầu thủ | bốn kỹ thuật chọn trong Cài đặt |
+| CHIÊU | hiện ra khi đầy Lửa | |
+
+| Mất bóng | Chạm | Vuốt |
+|---|---|---|
+| ÁP SÁT / TẮC | giữ: tự áp sát, chạm: tắc đứng | ← tắc mạnh |
+| XOẠC | xoạc, hụt thì mất nhịp | |
+| GỌI HỖ TRỢ | thêm một đồng đội vây bóng | ↓ thủ môn lao ra |
+| ĐỔI NGƯỜI | sang cầu thủ gần bóng nhất | |
+| PHÁ BÓNG | thay nút Sút hoặc Xoạc khi bóng gần gôn nhà | |
+
+Trên iPhone, mở bằng Safari rồi chọn **Chia sẻ → Thêm vào MH chính** để chơi toàn màn hình.
 
 Tay cầm và hai người chung máy: xem phím trong **Cài đặt** hoặc lúc tạm dừng.
 
@@ -53,7 +71,7 @@ node build.mjs
 ```
 
 - `index.html`: trang mở đầu của link web, chuyển sang `PHUI.html`
-- `src/`: mã nguồn (skin: `skins.js`, online: `net.js` và `online.js`, cảm ứng: `touch.js`, sinh nhật: `birthday.js`)
+- `src/`: mã nguồn (skin: `skins.js`, online: `net.js` và `online.js`, cảm ứng: `touch.js` và `cmd.js`, sinh nhật: `birthday.js`)
 - `QUYET-DINH.md`: các quyết định khi làm
 - `licences.txt`: giấy phép của thư viện và phông chữ
 

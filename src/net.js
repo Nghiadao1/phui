@@ -5,8 +5,9 @@ import {Peer} from 'peerjs';
 import {byId} from './skins.js';
 import {angd,cl,mix} from './anim.js';
 import {NF} from './roster.js';
-export const VER='phui-3.1',MAX=NF*2;
+export const VER='phui-3.2',MAX=NF*2;
 export const COL=['#ffe14a','#7df0ff','#5dff6a','#ff9af0','#ffb05a','#c9b3ff','#ff8f80','#c4f07a'];
+import {CMD} from './cmd.js';
 const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',ACT=['pass','shoot','trick','wall','special'],ST=['intro','ready','play','goal','special','end','half'];
 const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>AB[b%AB.length]).join('');
 export const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
@@ -17,9 +18,9 @@ const safe=(k,v)=>typeof v==='string'?v.replace(/[<>&"'`]/g,'').slice(0,300):v;
 
 /** Phím của người ở máy khác. Đếm số lần nhấn/nhả để không rơi phím khi mất gói. */
 export class RemoteInput{
- constructor(){this.x=0;this.z=0;this.sprint=false;this.hit={};this.held={};this.rel={};this.used='kb';this.p=[0,0,0,0,0];this.r=[0,0,0,0,0];this.np=[0,0,0,0,0];this.nr=[0,0,0,0,0];this.hd=0;this.seq=-1}
- recv(b){const d=new Uint8Array(b);if(d.length!==16)return;const s=d[0]|d[1]<<8;if(this.seq>=0&&((s-this.seq)&65535)>32767)return;if(this.seq<0){for(let i=0;i<5;i++){this.p[i]=d[6+i];this.r[i]=d[11+i]}}this.seq=s;this.x=(d[2]-127)/127;this.z=(d[3]-127)/127;const l=Math.hypot(this.x,this.z);if(l<.05)this.x=this.z=0;else if(l>1){this.x/=l;this.z/=l}this.sprint=!!(d[4]&1);this.hd=d[5];for(let i=0;i<5;i++){this.np[i]=d[6+i];this.nr[i]=d[11+i]}}
- poll(){ACT.forEach((k,i)=>{const h=this.np[i]!==this.p[i];let r=this.nr[i]!==this.r[i];this.hit[k]=h;this.held[k]=!!(this.hd>>i&1)||h;if(h){this.p[i]=this.np[i];r=false}this.rel[k]=r;if(r)this.r[i]=this.nr[i]})}
+ constructor(){this.x=0;this.z=0;this.sprint=false;this.hit={};this.held={};this.rel={};this.used='kb';this.p=[0,0,0,0,0];this.r=[0,0,0,0,0];this.np=[0,0,0,0,0];this.nr=[0,0,0,0,0];this.hd=0;this.seq=-1;this.cmd='';this.jock=this.tp=false;this.cq=[];this.cn=0}
+ recv(b){const d=new Uint8Array(b);if(d.length!==20)return;const s=d[0]|d[1]<<8;if(this.seq>=0&&((s-this.seq)&65535)>32767)return;if(this.seq<0){for(let i=0;i<5;i++){this.p[i]=d[6+i];this.r[i]=d[11+i]}this.cn=d[16]}this.seq=s;/* lệnh chạm, vuốt: gói mang ba lệnh gần nhất phòng khi rớt gói */for(let n=Math.min(3,d[16]-this.cn&255);n>0;n--){const c=CMD[d[16+n]];if(c&&this.cq.length<4)this.cq.push(c)}this.cn=d[16];this.x=(d[2]-127)/127;this.z=(d[3]-127)/127;const l=Math.hypot(this.x,this.z);if(l<.05)this.x=this.z=0;else if(l>1){this.x/=l;this.z/=l}this.sprint=!!(d[4]&1);this.jock=!!(d[4]&2);this.tp=!!(d[4]&4);this.hd=d[5];for(let i=0;i<5;i++){this.np[i]=d[6+i];this.nr[i]=d[11+i]}}
+ poll(){this.cmd=this.cq.shift()||'';ACT.forEach((k,i)=>{const h=this.np[i]!==this.p[i];let r=this.nr[i]!==this.r[i];this.hit[k]=h;this.held[k]=!!(this.hd>>i&1)||h;if(h){this.p[i]=this.np[i];r=false}this.rel[k]=r;if(r)this.r[i]=this.nr[i]})}
 }
 
 const HD=28,PN=13,QN=17,PS=PN+QN*2;// số ô int16: phần đầu, thông tin và góc xương của mỗi người. 10 người vẫn gọn trong một gói mạng (khoảng 1000 byte)
@@ -41,7 +42,7 @@ export class Net{
  /** hooks: room(), start(msg), event(t,d), unrep(), lobby(), left(n), closed(lý do), status(chữ) */
  constructor(hooks){this.h=hooks;this.reset()}
  reset(){this.host=false;this.guest=false;this.on=false;this.code='';this.P=[];this.room=null;this.me=0;this.peer=null;this.c=null;this.T=0;this.sent=0;this.live=false;this.clearPlay()}
- clearPlay(){this.buf=[];this.q=[];this.rt=-1;this.evT=-1;this.lt=undefined;this.gap=0;this.pc=[0,0,0,0,0];this.rc=[0,0,0,0,0];this.is=0;this.li=0}
+ clearPlay(){this.buf=[];this.q=[];this.rt=-1;this.evT=-1;this.lt=undefined;this.gap=0;this.pc=[0,0,0,0,0];this.rc=[0,0,0,0,0];this.is=0;this.li=0;this.cc=0;this.cl=[0,0,0]}
  mk(id){const o={debug:0};if(Net.server)Object.assign(o,Net.server);return new Peer(id,o)}
  err(e){return{network:'Không nối được máy chủ tìm phòng. Kiểm tra mạng rồi thử lại.','server-error':'Máy chủ tìm phòng đang bận, thử lại sau.','socket-error':'Mất kết nối tới máy chủ tìm phòng.','socket-closed':'Mất kết nối tới máy chủ tìm phòng.','browser-incompatible':'Trình duyệt này không hỗ trợ chơi online.','peer-unavailable':'Không tìm thấy phòng này. Kiểm tra lại mã.',webrtc:'Hai máy không nối được với nhau.'}[e?.type]||'Lỗi kết nối, thử lại.'}
  // ---------- chủ phòng
@@ -93,7 +94,7 @@ export class Net{
  wake(){const p=this.peer,t=performance.now();for(const q of this.P)if(q.c)q.c.seen=t;if(this.c)this.c.seen=t;try{if(this.host&&p&&p.disconnected&&!p.destroyed)p.reconnect()}catch{}}
  leave(){clearInterval(this.hb);const p=this.peer;this.reset();if(p)setTimeout(()=>{try{p.destroy()}catch{}},50)}
  skip(){if(this.guest)this.to(this.c,{t:'skip'})}
- input(i){const c=this.c;if(!this.live||c?.f?.readyState!=='open')return;let hd=0;ACT.forEach((k,j)=>{if(i.hit[k])this.pc[j]=this.pc[j]+1&255;if(i.held[k])hd|=1<<j;if(i.rel[k])this.rc[j]=this.rc[j]+1&255});this.is=this.is+1&65535;c.f.send(new Uint8Array([this.is&255,this.is>>8,Math.round(i.x*127)+127,Math.round(i.z*127)+127,i.sprint?1:0,hd,...this.pc,...this.rc]).buffer)}
+ input(i){const c=this.c;if(!this.live||c?.f?.readyState!=='open')return;let hd=0;ACT.forEach((k,j)=>{if(i.hit[k])this.pc[j]=this.pc[j]+1&255;if(i.held[k])hd|=1<<j;if(i.rel[k])this.rc[j]=this.rc[j]+1&255});if(i.cmd){this.cc=this.cc+1&255;this.cl=[CMD.indexOf(i.cmd),...this.cl].slice(0,3)}this.is=this.is+1&65535;c.f.send(new Uint8Array([this.is&255,this.is>>8,Math.round(i.x*127)+127,Math.round(i.z*127)+127,(i.sprint?1:0)|(i.jock?2:0)|(i.tp?4:0),hd,...this.pc,...this.rc,this.cc,...this.cl]).buffer)}
  snap(b){if(!this.live||b.byteLength<4+HD*2)return;const T=new Float32Array(b,0,1)[0],a=new Int16Array(b,4),B=this.buf;if(a[22]!==this.mid)return;let i=B.length;while(i&&B[i-1].T>T)i--;if(i&&B[i-1].T===T)return;B.splice(i,0,{T,a});if(B.length>150)B.shift()}
  /** xử lý các sự kiện đã tới giờ; rep: đang chiếu lại thì chỉ chờ lệnh hết chiếu lại */
  pump(M,rep){while(this.q.length){const m=this.q[0];if(!rep()&&m.T>this.rt&&performance.now()-m.at<(m.e==='replay'?140:700))break;this.q.shift();const P=o=>o&&typeof o==='object'?(o._p!==undefined?M.players[o._p]:o._v?new V(...o._v):o):o,old=performance.now()-m.at>2500;
