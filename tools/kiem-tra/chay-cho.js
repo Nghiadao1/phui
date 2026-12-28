@@ -1,0 +1,7 @@
+// Chạy chỗ: máy đá 100 giây mỗi sân, đo chuyền tới đúng người, bóng lăn mà không ai gần, đồng đội ở gần người có bóng
+PHUI.test=1;PHUI.cfg.seen=1;const T0=performance.now(),out=[];for(const c of(window.SAN||[0,1,2,3])){PHUI.start({court:c,night:0,mode:"watch"});PHUI.auto();const M=PHUI.M,em=M.emit;let ps=0,ok=0,cur=null,fr=0,lone=0,far=[],sup=[],ahead=0,own=0,t=0,wait=[];
+ M.emit=(k,d)=>{if(k==='pass'){ps++;cur={q:d.q,t:M.team,p:d.p,at:t}}em(k,d)};
+ while(t<(window.GIAY||100)&&PHUI.app.mode!=='result'&&performance.now()-T0<55000){PHUI.frame(1/60,false);if(M.state!=='play')continue;t+=1/60;const b=M.b;if(cur&&b.own&&b.own!==cur.p){if(b.own.team===cur.p.team){ok++;wait.push(t-cur.at)}cur=null}
+  const D=M.players.filter(p=>p.stun<=0).map(p=>Math.hypot(p.pos.x-b.p.x,p.pos.z-b.p.z)).sort((x,y)=>x-y);if(!b.own&&!b.shot){fr++;far.push(D[0]);if(D[0]>3)lone++}
+  if(b.own&&!b.own.gk){own++;const m=M.T(b.own.team).filter(q=>q!==b.own),x=m.map(q=>[q.pos.distanceTo(b.own.pos),(q.pos.x-b.own.pos.x)*b.own.dir]);if(x.some(v=>v[0]<8&&v[0]>2.5))sup.push(1);else sup.push(0);if(x.some(v=>v[1]>1))ahead++}}
+ const av=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);out.push(`sân ${c}: chuyền ${ok}/${ps} (${ok/ps*100|0}%) nhận sau ${av(wait).toFixed(2)}s | bóng tự do: gần nhất ${av(far).toFixed(2)}m, >3m ${(lone/fr*100).toFixed(0)}% | có người hỗ trợ ${(av(sup)*100).toFixed(0)}%, có người phía trước ${(ahead/own*100).toFixed(0)}%`)}out.join('\n')

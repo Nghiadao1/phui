@@ -57,10 +57,16 @@
 | Kích thước sân | Trường 38×22,4 · Công viên 40×24,8 · Hẻm 36×16,2 · Tập thể 37×21,2 m, gần gấp đôi diện tích bản đầu; camera lùi và cao hơn chút | Cỡ cũ làm cho 3 đấu 3, đá 5 người thì chật. Hẻm 47 vẫn hẹp nhất để giữ kiểu chơi bật tường |
 | Phim sinh nhật | Chỉ có ở bản tặng riêng | Bản chung cho mọi người chơi, vào thẳng game |
 | Quà sinh nhật | Mở đầu bằng "bấm phím bất kỳ" | Trình duyệt chỉ cho phát nhạc sau khi người dùng bấm |
+| Đỡ bước một | Người nhận hãm được cả bóng nhanh, bóng nằm trong vòng 1 m trước chân; kỹ thuật thấp vẫn có lúc đỡ hỏng (dưới 1 trên 10 lần) nhưng bóng bật theo đà chạy | Trước đó bóng dài dội khỏi người như trúng tường, văng tới 5 m |
+| Chạm một | Đẩy bóng theo hướng cần gạt, không theo hướng đang chạy đón bóng | Chạy ngược về đón mà bóng lại hất về sau |
+| Đoán đường bóng | Tính trước 3 giây cả nảy, lăn chậm dần và dội tường. Người chơi được dẫn tới bóng, máy đổi chỗ ngay khi có đường chuyền | Trước đó người chạy một nơi, bóng rơi một nẻo |
+| Bù giờ | Hết giờ mà bóng gần gôn hoặc phản công trống trải thì đá tiếp, tới khi thủ môn ôm bóng, đội thủ lấy được bóng, bóng ra xa hoặc vào gôn. Tối đa khoảng 14 giây kể từ cú sút cuối | Đang sút mà thổi còi thì tức |
+| Sáu nhân vật mới | Tuấn Hoả Tốc, Cô Sáu Vé Số, Tài Tông Đơ, Tèo Ông Địa, Bác Ba Còi, Kim Loa Kéo, mỗi người hai skin. Tự nghĩ ra hết, không nhại người thật hay nhân vật có bản quyền | Nghề và nét quen của xóm, nhìn bóng dáng từ xa đã phân biệt được |
+| Tiếng cho câu mới | Chưa thu: bàn thắng của người mới vẫn hô "VÀO", phần sau hiện chữ | Công cụ thu chỉ chạy trên macOS. Thu thêm theo tools/giong |
 
 ## Cấu trúc
 - `PHUI.html`: game, chỉ cần file này.
 - `src/`: mã nguồn. Đóng gói lại: `node build.mjs`.
 - `tools/play.mjs`: chơi thử tự động bằng phím thật trong Chrome chạy ngầm.
-- `tools/kiem-tra/`: mô phỏng trận, dò bóng kẹt, đo tốc độ, tay cầm giả lập, đá trọn giải.
+- `tools/kiem-tra/`: mô phỏng trận, dò bóng kẹt, đo tốc độ, tay cầm giả lập, đá trọn giải, đỡ bước một, nhận bóng, chạy chỗ, bù giờ.
 - `licences.txt`: giấy phép.
