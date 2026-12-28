@@ -7,7 +7,7 @@ Game bóng đá đường phố 3D, 5 đấu 5, chạy trong trình duyệt trê
 ## Chơi
 Mở link ở trên. Muốn chơi không cần mạng thì tải `PHUI.html` về máy rồi bấm đúp, chỉ cần một file đó (riêng phòng online vẫn cần mạng). Trên máy tính nên dùng Chrome hoặc Edge.
 
-Mỗi trận hai hiệp, mỗi hiệp 1, 2, 3 hoặc 5 phút (chọn ở màn chọn sân hoặc Cài đặt). Hoà thì đá tiếp, ai ghi bàn trước là thắng.
+Mỗi trận hai hiệp, mỗi hiệp 1, 2, 3 hoặc 5 phút (chọn ở màn chọn sân hoặc Cài đặt). Hoà thì đá tiếp, ai ghi bàn trước là thắng. Hết giờ mà pha bóng còn nguy hiểm thì đá cho xong pha đó mới thổi còi (đồng hồ hiện BÙ GIỜ).
 
 Phím bấm luôn hiện ở mép dưới màn chơi; tắt được trong **Cài đặt**. Đồng đội có vòng trắng dưới chân là người sẽ nhận bóng nếu bấm chuyền.
 
@@ -27,9 +27,10 @@ Phím bấm luôn hiện ở mép dưới màn chơi; tắt được trong **Cà
 | Cầu thủ | Trái | Phải |
 |---|---|---|
 | Tí Sún, Khoa Cận, Ông Năm Dép | 5 | **5** |
-| Loan Mắm, Cường Xích Lô | 4 | **5** |
-| Bảy Đá Bào, Trinh Phượng | **5** | 4 |
-| Hùng Bò, Sơn Điện, Út Lúa | 3 | **5** |
+| Cô Sáu Vé Số | **5** | 5 |
+| Loan Mắm, Cường Xích Lô, Tuấn Hoả Tốc | 4 | **5** |
+| Bảy Đá Bào, Trinh Phượng, Tài Tông Đơ, Kim Loa Kéo | **5** | 4 |
+| Hùng Bò, Sơn Điện, Út Lúa, Tèo Ông Địa, Bác Ba Còi | 3 | **5** |
 | Mập Bánh Bao, Linh Cà Kheo | **5** | 3 |
 
 **Điện thoại:** xoay ngang máy. Kéo ngón trái để chạy, kéo xa hẳn ra để chạy nhanh. Bốn nút bên phải tự đổi theo tình huống, mũi tên quanh nút là hướng vuốt được:
